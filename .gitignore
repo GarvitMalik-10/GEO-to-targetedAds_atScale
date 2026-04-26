@@ -1,0 +1,10 @@
+node_modules
+.next
+.env.local
+.env
+*.log
+.DS_Store
+.turbo
+out
+build
+dist

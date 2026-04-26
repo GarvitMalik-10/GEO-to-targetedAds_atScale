@@ -1,0 +1,68 @@
+/* Distinctive font stack via Google Fonts — must precede @tailwind */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: #0a0a0b;
+  --color-ink-50: #161618;
+  --color-ink-100: #1c1c1f;
+  --color-ink-200: #26262a;
+  --color-bone: #f4f1ea;
+  --color-bone-100: #d6d0c2;
+  --color-signal: #d4ff3a;
+  --color-warn: #ff6b3a;
+}
+
+html, body {
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: "Inter Tight", system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display { font-family: "Inter Tight", system-ui, sans-serif; font-feature-settings: "ss01", "cv11"; }
+.font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-ligatures: none; }
+.font-serif { font-family: "Instrument Serif", Georgia, serif; }
+
+/* Subtle grain overlay */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Scrollbar in the demo aesthetic */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-ink-50); }
+::-webkit-scrollbar-thumb { background: var(--color-ink-200); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #44444a; }
+
+/* Stage panel base */
+.panel {
+  background: var(--color-ink-50);
+  border: 1px solid var(--color-ink-200);
+  border-radius: 4px;
+}
+
+.dot-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-signal);
+  display: inline-block;
+}
+
+/* Hide audio default chrome on filming */
+audio::-webkit-media-controls-panel { background: var(--color-ink-100); }
